@@ -1,12 +1,349 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Restaurant Website</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Spice | Kerala Biriyani, Mandi, Alfaham &amp; Grill</title>
+<meta name="description" content="Ember & Spice: dum biriyani, smoky mandi, charcoal alfaham and grilled chicken, made the Kerala way.">
+<meta name="theme-color" content="#0f0b09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--char:#0f0b09;--coal:#19130f;--line:#2e241c;--ember:#f26a1b;--gold:#e8b349;--bone:#f5ecdf;--ash:#b4a797;--head:'Bricolage Grotesque',system-ui,sans-serif;--body:'Hanken Grotesk',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--char);color:var(--bone);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--head);line-height:1.08;letter-spacing:-.02em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1160px,92%);margin:auto}
+section{padding:clamp(72px,10vw,130px) 0}
+.fb{background:radial-gradient(circle at 30% 20%,#4a2410,#1a110b)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:99px;font:600 1rem var(--body);background:linear-gradient(135deg,var(--ember),#ff9a3c);color:#1a0d04;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(242,106,27,.7)}
+.btn.o{background:none;border:1px solid var(--gold);color:var(--gold)}
+.btn.o:hover{background:var(--gold);color:#1a0d04;box-shadow:none}
+.btn.wab{background:#25d366;color:#06240f}
+.btn.wab:hover{box-shadow:0 10px 30px -8px rgba(37,211,102,.6)}
+
+/* header */
+#nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+#nav.s{background:rgba(15,11,9,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nv{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font:800 1.4rem var(--head);letter-spacing:.04em}
+.logo i{font-style:normal;color:var(--ember);margin:0 .12em}
+.links{display:flex;gap:34px;align-items:center}
+.links a:not(.btn){font-weight:500;color:var(--ash);transition:color .2s}
+.links a:not(.btn):hover{color:var(--bone)}
+.links .btn{padding:10px 22px}
+.burger{display:none;width:44px;height:44px;background:none;border:0;cursor:pointer;flex-direction:column;justify-content:center;align-items:center}
+.burger span{display:block;width:24px;height:2px;background:var(--bone);margin:3px 0;transition:.3s}
+.burger.x span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.x span:nth-child(2){opacity:0}
+.burger.x span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* hero */
+#home{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:0;isolation:isolate}
+#bg,.shade{position:absolute;inset:0;z-index:-2}
+#bg{background:#1a0f08 center/cover no-repeat;animation:push 16s ease-out forwards}
+.shade{z-index:-1;background:linear-gradient(180deg,rgba(15,11,9,.7),rgba(15,11,9,.15) 35%,rgba(15,11,9,.78) 78%,var(--char)),radial-gradient(70% 55% at 75% 35%,rgba(242,106,27,.28),transparent)}
+@keyframes push{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hw{padding:140px 0 72px}
+h1{font-size:clamp(3.6rem,12.5vw,10.5rem);font-weight:800;line-height:.92;margin-bottom:30px;text-shadow:0 4px 40px rgba(0,0,0,.4)}
+.ln{display:block;overflow:hidden;padding-bottom:.1em}
+.ln:nth-child(2){padding-left:.9em}
+.ln b{display:block;font-weight:inherit;transform:translateY(112%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.ln:nth-child(2) b{animation-delay:.12s}
+.ln:nth-child(3) b{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.hs{max-width:30em;color:#dccfbd;font-size:1.15rem;margin-bottom:34px;opacity:0;animation:fade .9s .8s forwards}
+.hb{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fade .9s 1s forwards}
+@keyframes fade{to{opacity:1}}
+.em{position:absolute;bottom:-10px;border-radius:50%;background:var(--ember);box-shadow:0 0 10px 2px rgba(242,106,27,.8);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--dx),-105vh);opacity:0}}
+
+/* shared */
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+h2{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700}
+.hd p{max-width:380px;color:var(--ash)}
+.sr{opacity:0;transform:translateY(24px)}
+.sr.in{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+
+/* popular */
+.pop{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.pd{position:relative;overflow:hidden;min-height:300px;display:flex;align-items:flex-end;background:radial-gradient(circle at 30% 20%,#4a2410,#1a110b);border:1px solid var(--line);border-radius:14px;transition:opacity .8s,transform .8s,border-color .3s}
+.pd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.pd:hover img{transform:scale(1.07)}
+.pd:hover{border-color:var(--ember)}
+.pd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(15,11,9,.93))}
+.pd div{position:relative;z-index:1;padding:24px;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.pd h3{font-size:1.4rem}
+.pd p{color:#cfc2b0;font-size:.93rem;line-height:1.4;margin-top:4px}
+.pd b{font:700 1.35rem var(--head);color:var(--gold)}
+.pd:nth-child(1){grid-column:span 6;grid-row:span 2;min-height:560px;border-radius:28px 28px 120px 28px}
+.pd:nth-child(2){grid-column:span 6}
+.pd:nth-child(n+3){grid-column:span 3;border-radius:14px 44px 14px 14px}
+.pd:nth-child(n+3) div{flex-direction:column;align-items:flex-start}
+
+/* menu */
+#menu{background:var(--coal)}
+.mn{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,90px);align-items:start}
+.tabs{display:flex;flex-direction:column;align-items:flex-start}
+.tabs button{background:none;border:0;padding:0;color:#6f6253;font:700 clamp(2rem,4.5vw,3.4rem)/1.18 var(--head);letter-spacing:-.02em;cursor:pointer;text-align:left;transition:color .25s,transform .3s}
+.tabs button:hover{color:var(--bone)}
+.tabs button.on{color:var(--ember);transform:translateX(14px)}
+.arch{margin-top:34px;max-width:340px;aspect-ratio:4/4.7;border-radius:999px 999px 16px 16px;overflow:hidden;border:1px solid var(--line)}
+.arch img{width:100%;height:100%;object-fit:cover;animation:in .6s both}
+.it{display:block;padding:18px 0;border-bottom:1px solid var(--line);transition:padding .25s;animation:in .5s both}
+.it:hover{padding-left:12px}
+.it:hover h3{color:var(--gold)}
+.t{display:flex;align-items:baseline;gap:12px}
+.t h3{font-size:1.35rem;transition:color .2s}
+.t i{flex:1;border-bottom:1px dotted #5a4a3b;transform:translateY(-5px)}
+.t b{font:700 1.25rem var(--head);color:var(--gold)}
+.it p{color:var(--ash);font-size:.97rem;margin-top:4px;max-width:46ch}
+.note{margin-top:22px;color:var(--ash);font-size:.92rem}
+
+/* about */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,7vw,100px);align-items:center}
+.ai{position:relative;z-index:0}
+.ai::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid var(--gold);border-radius:200px 14px 14px 14px;opacity:.45;z-index:-1}
+.ai div{aspect-ratio:4/5;border-radius:200px 14px 14px 14px;overflow:hidden}
+.ai img{width:100%;height:100%;object-fit:cover}
+.ab h2{margin-bottom:22px}
+.ab p{color:#d3c6b4;margin-bottom:16px;max-width:54ch}
+.vals{margin-top:30px;display:grid;gap:16px}
+.vals div{padding-left:18px;border-left:2px solid var(--ember)}
+.vals h3{font:600 1.05rem var(--body);letter-spacing:0}
+.vals p{margin:0;font-size:.95rem;color:var(--ash)}
+
+/* reviews */
+.rg{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.q{padding:32px;background:var(--coal);border:1px solid var(--line);border-radius:14px;transition:opacity .8s,transform .8s}
+.q:nth-child(1){grid-row:span 2;padding:clamp(28px,4vw,56px);background:linear-gradient(160deg,#2c180c,var(--coal));border-radius:28px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.q:nth-child(3){border-radius:14px 14px 14px 40px}
+.st{color:var(--gold);letter-spacing:3px;margin-bottom:14px}
+.q blockquote{color:#e7dccb}
+.q:nth-child(1) blockquote{font:600 clamp(1.4rem,2.8vw,2.1rem)/1.28 var(--head);letter-spacing:-.01em}
+.q cite{display:block;margin-top:20px;font-style:normal;color:var(--ash);font-size:.95rem}
+
+/* contact */
+#contact{background:var(--coal)}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,7vw,100px)}
+.ct h2{margin-bottom:18px}
+.ct h3{font:600 1rem var(--body);letter-spacing:0;color:var(--gold);margin-bottom:2px}
+.ct address,.ct .v{font-style:normal;color:#d3c6b4}
+.info{display:grid;gap:22px;margin:30px 0}
+.ct .acts{display:flex;gap:14px;flex-wrap:wrap}
+form{display:grid;gap:14px;padding:clamp(24px,4vw,40px);background:var(--char);border:1px solid var(--line);border-radius:22px}
+form h3{font:700 1.6rem var(--head);color:var(--bone);margin-bottom:4px}
+label{font-size:.9rem;color:var(--ash);display:grid;gap:6px}
+input,select{width:100%;padding:13px 15px;background:var(--coal);border:1px solid var(--line);border-radius:10px;color:var(--bone);font:inherit}
+input:focus,select:focus{border-color:var(--ember);outline:0}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 30px;color:var(--ash);font-size:.95rem}
+.fw{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.fw p{max-width:30ch;margin-top:10px}
+.fl{display:flex;gap:26px;flex-wrap:wrap}
+.fl a:hover{color:var(--gold)}
+.cp{margin-top:40px;font-size:.85rem}
+.fab{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;color:#06240f;display:grid;place-items:center;box-shadow:0 8px 28px rgba(0,0,0,.5);transition:transform .25s}
+.fab:hover{transform:scale(1.1)}
+
+@media(max-width:860px){
+.burger{display:flex}
+.links{position:fixed;inset:72px 0 auto;flex-direction:column;align-items:stretch;gap:0;background:var(--char);border-bottom:1px solid var(--line);padding:8px 5% 26px;transform:translateY(-130%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.links.open{transform:none}
+.links a:not(.btn){padding:16px 0;font-size:1.2rem;border-bottom:1px solid var(--line)}
+.links .btn{margin-top:20px;padding:14px}
+.ln:nth-child(2){padding-left:.4em}
+.pop,.mn,.ab,.rg,.ct{grid-template-columns:1fr}
+.pd:nth-child(n){grid-column:auto;grid-row:auto;min-height:300px}
+.pd:nth-child(1){min-height:420px}
+.mn .tabs{flex-direction:row;gap:20px;overflow-x:auto;max-width:100%}
+.tabs button{font-size:1.7rem}
+.tabs button.on{transform:none}
+.arch{display:none}
+.q:nth-child(1){grid-row:auto}
+.ai{margin-right:22px}
+}
+@media(max-width:520px){.fr{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.ln b,.hs,.hb,.sr{transform:none;opacity:1}}
+</style>
 </head>
 <body>
-  <h1>Welcome to our Restaurant</h1>
-  <p>Fresh food. Great taste. Good vibes.</p>
+
+<header id="nav">
+  <div class="wrap nv">
+    <a href="#home" class="logo" aria-label="Ember &amp; Spice home">EMBER<i>&amp;</i>SPICE</a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="links" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" data-wa="Hi Ember &amp; Spice, I'd like to place an order.">Order now</a>
+    </nav>
+  </div>
+</header>
+
+<section id="home">
+  <div id="bg"></div><div class="shade"></div>
+  <div class="wrap hw">
+    <h1><span class="ln"><b>Fire,</b></span><span class="ln"><b>Flavor &amp;</b></span><span class="ln"><b>Tradition</b></span></h1>
+    <p class="hs">Dum-cooked biriyani, smoky mandi, charcoal alfaham and grilled chicken. Cooked the Kerala way and served hot off the fire.</p>
+    <div class="hb">
+      <a class="btn" data-wa="Hi Ember &amp; Spice, I'd like to place an order.">Order now</a>
+      <a class="btn o" href="#menu">See the menu</a>
+    </div>
+  </div>
+</section>
+
+<section id="popular">
+  <div class="wrap">
+    <div class="hd"><h2>What the table orders first</h2><p>Four dishes our regulars come back for. Tap any dish to order it on WhatsApp.</p></div>
+    <div class="pop" id="pop"></div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="hd"><h2>The menu</h2><p>Everything is cooked to order. Prices are in rupees.</p></div>
+    <div class="mn">
+      <div><div class="tabs" id="tabs" role="group" aria-label="Menu categories"></div><div class="arch fb" id="arch"></div></div>
+      <div><div id="list"></div><p class="note">Tap a dish to order it on WhatsApp. Ask us about spice levels and family portions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap ab">
+    <div class="ai"><div class="fb"><img id="aimg" alt="Inside the Ember &amp; Spice dining room" loading="lazy" onerror="this.remove()"></div></div>
+    <div>
+      <h2>Cooked over real fire, the Malabar way</h2>
+      <p>Ember &amp; Spice started with one belief: the biriyani, mandi and grills of Kerala's coast deserve patience, not shortcuts. Rice is sealed and cooked dum, spices are ground in the kitchen, and every chicken meets the charcoal.</p>
+      <p>Come with family, come after work, or order in. Either way, the food leaves the fire and reaches your table hot.</p>
+      <div class="vals">
+        <div><h3>Dum-sealed rice</h3><p>Each handi is sealed so the steam carries the masala into every grain.</p></div>
+        <div><h3>Charcoal, not shortcuts</h3><p>Our grills and mandi get their smoke from real coals.</p></div>
+        <div><h3>Spices ground in-house</h3><p>Pepper, cardamom and fennel are crushed fresh for each day's batch.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="hd"><h2>Heard at the table</h2><p>Sample reviews. Replace them with your own guests' words.</p></div>
+    <div class="rg">
+      <figure class="q sr"><div><div class="st" aria-label="5 stars">★★★★★</div><blockquote>The biriyani rice is fragrant and never greasy, and the chicken falls off the bone. It tastes like a Malabar wedding feast on a Tuesday.</blockquote></div><cite>Anjali Menon, Thrissur</cite></figure>
+      <figure class="q sr"><div class="st" aria-label="5 stars">★★★★★</div><blockquote>Real charcoal flavor in the alfaham, and the garlic dip alone is worth the trip.</blockquote><cite>Rashid K., Kochi</cite></figure>
+      <figure class="q sr"><div class="st" aria-label="5 stars">★★★★★</div><blockquote>Generous mandi portions, quick service, and the grilled prawns were perfect.</blockquote><cite>Thomas Varghese, Aluva</cite></figure>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap ct">
+    <div>
+      <h2>Find us, or book a table</h2>
+      <p class="v">Dine in, take away or order by WhatsApp. We reply within minutes during opening hours.</p>
+      <div class="info">
+        <div><h3>Address</h3><address>Your Street Address<br>Kochi, Kerala 682016</address></div>
+        <div><h3>Open daily</h3><div class="v">11:00 am to 11:30 pm</div></div>
+        <div><h3>Phone</h3><a class="v tel" href="#">+91 99999 99999</a></div>
+      </div>
+      <div class="acts">
+        <a class="btn wab" data-wa="Hi Ember &amp; Spice, I have a question."><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.200 1 2.100 1.300 2.400 1.500.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.900.9c.3.1.5.2.5.4.1.2.1.7-.1 1.300z"/></svg>Chat on WhatsApp</a>
+        <a class="btn o" href="https://www.google.com/maps/search/?api=1&query=Kochi+Kerala" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+    <form id="bk">
+      <h3>Book a table</h3>
+      <label>Your name<input name="n" required autocomplete="name"></label>
+      <div class="fr">
+        <label>Guests<select name="g"><option>1</option><option>2</option><option selected>4</option><option>6</option><option>8</option><option>10+</option></select></label>
+        <label>Date<input type="date" name="d" required></label>
+      </div>
+      <label>Time<input type="time" name="t" value="19:30" required></label>
+      <button class="btn" type="submit">Send booking on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fw">
+      <div><a href="#home" class="logo">EMBER<i>&amp;</i>SPICE</a><p>Biriyani, mandi, alfaham and grills from the Kerala coast.</p></div>
+      <div class="fl"><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#" aria-label="Instagram">Instagram</a><a href="#" aria-label="Facebook">Facebook</a></div>
+    </div>
+    <p class="cp">© <span id="yr"></span> Ember &amp; Spice. All rights reserved.</p>
+  </div>
+</footer>
+
+<a class="fab" data-wa="Hi Ember &amp; Spice!" aria-label="Chat on WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.4.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script>
+/* ===== EDIT THESE ===== */
+const WA='919999999999';          // WhatsApp number: country code + number, no "+" or spaces
+const PHONE='+91 99999 99999';    // number shown on the page
+const U=(id,w=1100)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const IMG={hero:U('1555939594-58d7cb561ad1',1800),biriyani:U('1599487488170-d11ec9c172f0'),mandi:U('1633945274405-b6c8069047b0'),alfaham:U('1532550907401-a500c9a57435'),grill:U('1544025162-d76694265947'),about:U('1517248135467-4c7edcad34c4')};
+const POP=[
+ ['Malabar Chicken Biriyani',240,'Jeerakasala rice, dum-cooked with Thalassery masala','biriyani'],
+ ['Smoky Chicken Mandi',290,'Fire-roasted chicken over fragrant rice','mandi'],
+ ['Charcoal Alfaham',520,'Whole chicken, garlic dip, khubz','alfaham'],
+ ['Tandoori Grill',420,'Marinated overnight, charred to order','grill']];
+const MENU={
+ Biriyani:{i:IMG.biriyani,d:[['Malabar Chicken Biriyani',240,'Jeerakasala rice, tender chicken, fried onion, raita'],['Mutton Biriyani',340,'Slow-cooked mutton sealed in the handi'],['Beef Biriyani',280,'Kerala-style beef roast layered with rice'],['Prawn Biriyani',360,'Coastal prawns, curry leaf, green chilli']]},
+ Mandi:{i:IMG.mandi,d:[['Chicken Mandi',290,'Smoked rice with roast chicken and tomato chutney'],['Mutton Mandi',440,'Falling-off-the-bone mutton on smoky rice'],['Fish Mandi',360,'Spiced fish fillet, mandi rice, green chutney'],['Family Mandi Platter',1290,'Serves four. Chicken, rice, salad and dips']]},
+ Alfaham:{i:IMG.alfaham,d:[['Alfaham Full',520,'Whole charcoal chicken, garlic dip, khubz'],['Alfaham Half',280,'Half chicken with dip and khubz'],['Peri Peri Alfaham (Half)',310,'Charcoal chicken finished in peri peri glaze'],['Alfaham Roll',150,'Shredded alfaham, pickles and garlic dip in khubz']]},
+ Grill:{i:IMG.grill,d:[['Tandoori Chicken (Full)',420,'Overnight marinade, clay-oven char'],['Kerala Chilli Grill (Half)',240,'Red chilli, pepper and curry leaf marinade'],['Grilled Prawns',460,'Garlic butter and lemon over charcoal'],['Chicken Tikka Skewers',260,'Six juicy skewers with mint chutney']]}};
+
+const $=(s,r=document)=>r.querySelector(s);
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const im=(s,a)=>`<img src="${s}" alt="${a}" loading="lazy" onerror="this.remove()">`;
+const order=n=>wa(`Hi Ember & Spice, I'd like to order ${n}.`);
+
+$('#bg').style.backgroundImage=`url(${IMG.hero})`;
+$('#aimg').src=IMG.about;
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+document.querySelectorAll('.tel').forEach(a=>{a.textContent=PHONE;a.href='tel:+'+WA});
+$('#yr').textContent=new Date().getFullYear();
+
+$('#pop').innerHTML=POP.map(([n,p,d,k])=>`<a class="pd sr" href="${order(n)}" target="_blank" rel="noopener">${im(IMG[k],n)}<div><span><h3>${n}</h3><p>${d}</p></span><b>₹${p}</b></div></a>`).join('');
+
+const tabs=$('#tabs');
+Object.keys(MENU).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>show(k);tabs.append(b)});
+function show(k){
+  [...tabs.children].forEach(b=>{const on=b.textContent===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const m=MENU[k];
+  $('#arch').innerHTML=im(m.i,k);
+  $('#list').innerHTML=m.d.map(([n,p,d],i)=>`<a class="it" style="animation-delay:${i*70}ms" href="${order(n)}" target="_blank" rel="noopener"><span class="t"><h3>${n}</h3><i></i><b>₹${p}</b></span><p>${d}</p></a>`).join('');
+}
+show('Biriyani');
+
+const f=$('#bk');
+f.d.min=new Date().toISOString().slice(0,10);
+f.onsubmit=e=>{e.preventDefault();const v=new FormData(f);open(wa(`Hi Ember & Spice, I'd like to book a table.\nName: ${v.get('n')}\nGuests: ${v.get('g')}\nDate: ${v.get('d')}\nTime: ${v.get('t')}`),'_blank')};
+
+const hd=$('#nav'),bg=$('.burger'),lk=$('.links');
+addEventListener('scroll',()=>hd.classList.toggle('s',scrollY>40),{passive:true});
+bg.onclick=()=>{const o=lk.classList.toggle('open');bg.classList.toggle('x',o);bg.setAttribute('aria-expanded',o)};
+lk.addEventListener('click',e=>{if(e.target.closest('a')){lk.classList.remove('open');bg.classList.remove('x');bg.setAttribute('aria-expanded',false)}});
+
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const h=$('#home');
+  for(let i=0;i<26;i++){const e=document.createElement('i'),s=2+Math.random()*4;e.className='em';
+    e.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;--dx:${(Math.random()-.5)*160}px;animation-duration:${6+Math.random()*8}s;animation-delay:${Math.random()*10}s`;h.append(e)}
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.sr').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+</script>
 </body>
 </html>
